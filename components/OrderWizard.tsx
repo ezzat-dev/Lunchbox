@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Box, BoxItem, Category, Settings } from "@/lib/types";
+import { itemImage } from "@/lib/types";
 import { formatCutoff, formatShort, formatWeekday, formatDate } from "@/lib/time";
 import { normalizePhone } from "@/lib/phone";
 import { resizeImage } from "@/lib/resize";
@@ -222,9 +223,11 @@ export default function OrderWizard({ settings, menu, dates, edit }: Props) {
         </div>
         <p className="mt-4 text-sm text-stone-500">احتفظ برقم الأوردر عشان تتابعه أو تعدله لحد {formatCutoff(settings.cutoff)} اليوم اللي قبله.</p>
         <div className="mt-6 grid gap-3">
-          <a className="btn bg-[#25D366] text-white" href={whatsappLink(text, settings.businessWhatsapp)} target="_blank" rel="noreferrer">
-            ابعت الملخص على واتساب
-          </a>
+          {settings.businessWhatsapp && (
+            <a className="btn bg-[#25D366] text-white" href={whatsappLink(text, settings.businessWhatsapp)} target="_blank" rel="noreferrer">
+              ابعتلنا الأوردر على واتساب
+            </a>
+          )}
           <Link className="btn-ghost" href={`/track?id=${done.id}&phone=${phone}`}>
             تابع الأوردر
           </Link>
@@ -584,8 +587,8 @@ function CategoryPicker({ category: c, value, onChange }: { category: Category; 
               } ${dim ? "opacity-40" : ""}`}
             >
               <div className="aspect-square w-full bg-stone-50 sm:aspect-[4/3]">
-                {it.image_id ? (
-                  <img src={`/api/img/${it.image_id}`} alt="" className="size-full object-cover" loading="lazy" />
+                {itemImage(it) ? (
+                  <img src={itemImage(it)} alt="" className="size-full object-cover" loading="lazy" />
                 ) : (
                   <div className="grid size-full place-items-center text-3xl sm:text-4xl">{c.emoji}</div>
                 )}

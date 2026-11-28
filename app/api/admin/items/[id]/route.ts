@@ -26,7 +26,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
     if (current.image_id) await q(`DELETE FROM images WHERE id = $1`, [current.image_id]);
     imageId = newImage;
   }
-  await q(`UPDATE items SET name=$2, description=$3, available=$4, image_id=$5 WHERE id=$1`, [
+  await q(`UPDATE items SET name=$2, description=$3, available=$4, image_id=$5${removeImage ? ", image_url=''" : ""} WHERE id=$1`, [
     id, it.name, it.description, it.available, imageId,
   ]);
   return ok();

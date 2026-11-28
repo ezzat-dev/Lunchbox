@@ -1,11 +1,12 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { Category, Item } from "@/lib/types";
+import type { Category } from "@/lib/types";
+import { itemImage } from "@/lib/types";
 import { resizeImage } from "@/lib/resize";
 
 type CatForm = { id?: number; name: string; emoji: string; min_select: number; max_select: number; active: boolean };
-type ItemForm = { id?: number; category_id: number; name: string; description: string; available: boolean; image_id: number | null };
+type ItemForm = { id?: number; category_id: number; name: string; description: string; available: boolean; image_id: number | null; image_url: string };
 
 export default function MenuManager({ categories }: { categories: Category[] }) {
   const router = useRouter();
@@ -63,8 +64,8 @@ export default function MenuManager({ categories }: { categories: Category[] }) 
             {c.items.map((it) => (
               <div key={it.id} className={`overflow-hidden rounded-2xl ring-1 ring-black/5 ${it.available ? "bg-white" : "bg-stone-100"}`}>
                 <button className="block aspect-[4/3] w-full bg-stone-50" onClick={() => setItemForm({ ...it })}>
-                  {it.image_id ? (
-                    <img src={`/api/img/${it.image_id}`} alt="" className={`size-full object-cover ${it.available ? "" : "grayscale"}`} />
+                  {itemImage(it) ? (
+                    <img src={itemImage(it)} alt="" className={`size-full object-cover ${it.available ? "" : "grayscale"}`} />
                   ) : (
                     <div className="grid size-full place-items-center text-xs text-stone-400">
                       <span className="text-3xl">{c.emoji}</span>+ صورة
@@ -82,7 +83,7 @@ export default function MenuManager({ categories }: { categories: Category[] }) 
             ))}
             <button
               className="grid aspect-[4/3] place-items-center rounded-2xl border-2 border-dashed border-brand-200 text-sm font-bold text-brand-600 hover:bg-brand-50 sm:aspect-auto sm:min-h-40"
-              onClick={() => setItemForm({ category_id: c.id, name: "", description: "", available: true, image_id: null })}
+              onClick={() => setItemForm({ category_id: c.id, name: "", description: "", available: true, image_id: null, image_url: "" })}
             >
               ➕ صنف جديد
             </button>
@@ -209,7 +210,7 @@ function ItemModal({
 }) {
   const [f, setF] = useState(form);
   const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string>(form.image_id ? `/api/img/${form.image_id}` : "");
+  const [preview, setPreview] = useState<string>(itemImage(form));
   const [removeImage, setRemoveImage] = useState(false);
   const [busy, setBusy] = useState(false);
   const cat = categories.find((c) => c.id === f.category_id);

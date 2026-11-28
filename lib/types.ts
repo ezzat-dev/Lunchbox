@@ -16,6 +16,7 @@ export type Item = {
   name: string;
   description: string;
   image_id: number | null;
+  image_url: string;
   available: boolean;
   sort: number;
 };
@@ -78,3 +79,8 @@ export const STATUS_DOT: Record<OrderStatus, string> = {
   delivered: "🟢",
   cancelled: "🔴",
 };
+
+/** Uploaded photo wins; otherwise the built-in illustration. */
+export function itemImage(it: { image_id: number | null; image_url?: string }) {
+  return it.image_id ? `/api/img/${it.image_id}` : it.image_url || "";
+}

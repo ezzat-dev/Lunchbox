@@ -8,7 +8,7 @@ export async function getMenu({ includeHidden = false } = {}): Promise<Category[
      ${includeHidden ? "" : "WHERE active"} ORDER BY sort, id`
   );
   const items = await q<Item>(
-    `SELECT id, category_id, name, description, image_id, available, sort FROM items
+    `SELECT id, category_id, name, description, image_id, image_url, available, sort FROM items
      ${includeHidden ? "" : "WHERE available"} ORDER BY sort, id`
   );
   return cats.map((c) => ({ ...c, items: items.filter((i) => i.category_id === c.id) }));
