@@ -45,14 +45,16 @@ export default async function KitchenPage({ searchParams }: { searchParams: Prom
         {s.categories.map((c) => (
           <div key={c.name} className="card p-4">
             <h2 className="mb-3 text-lg font-black">{c.emoji} {c.name}</h2>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {c.items.map(([name, n]) => (
-                <li key={name} className="flex items-center gap-3">
-                  <span className="w-32 shrink-0 truncate text-sm font-bold">{name}</span>
-                  <span className="relative h-7 flex-1 overflow-hidden rounded-lg bg-stone-100">
-                    <span className="absolute inset-y-0 start-0 rounded-lg bg-brand-400" style={{ width: `${(n / max) * 100}%` }} />
+                <li key={name}>
+                  <div className="mb-1 flex items-baseline justify-between gap-3">
+                    <span className="text-base font-bold leading-snug">{name.replace(/^ساندوتش\s+/, "")}</span>
+                    <span className="shrink-0 text-2xl font-black text-brand-600">{n}</span>
+                  </div>
+                  <span className="relative block h-2.5 overflow-hidden rounded-full bg-stone-100">
+                    <span className="absolute inset-y-0 start-0 rounded-full bg-brand-400" style={{ width: `${(n / max) * 100}%` }} />
                   </span>
-                  <span className="w-10 text-end text-lg font-black">{n}</span>
                 </li>
               ))}
             </ul>
