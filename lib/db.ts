@@ -6,11 +6,18 @@ type Executor = (text: string, params?: unknown[]) => Promise<Row[]>;
 const g = globalThis as unknown as { __lbDb?: Promise<Executor> };
 
 async function connect(): Promise<Executor> {
-  const url = process.env.DATABASE_URL;
+  let url = process.env.DATABASE_URL?.trim().replace(/^["']|["']$/g, "");
+  if (!url && process.env.VERCEL) {
+    throw new Error("DATABASE_URL is missing: add it in Vercel → Settings → Environment Variables, then Redeploy");
+  }
   if (url) {
+    if (url.includes("[YOUR-PASSWORD]")) throw new Error("DATABASE_URL still contains [YOUR-PASSWORD]: replace it with the real password");
+    // sslmode in the URL overrides our ssl option and makes pg reject Supabase's certificate chain
+    url = url.replace(/([?&])sslmode=[^&]*&?/, "$1").replace(/[?&]$/, "");
     const { Pool } = await import("pg");
     const pool = new Pool({
       connectionString: url,
+      connectionTimeoutMillis: 10000,
       max: 3,
       ssl: url.includes("localhost") ? undefined : { rejectUnauthorized: false },
     });
