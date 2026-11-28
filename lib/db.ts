@@ -138,7 +138,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   closed_weekdays: "5,6",
   instapay_handle: "01274916710",
   instapay_link: "",
-  business_whatsapp: "",
+  business_whatsapp: "01274916710",
   classes: "",
 };
 
@@ -176,6 +176,13 @@ const MIGRATIONS: { id: string; run: (exec: Executor) => Promise<void> }[] = [
         }
       }
       await exec(`UPDATE settings SET value = '01274916710' WHERE key = 'instapay_handle'`);
+    },
+  },
+  {
+    // Parents send the order summary on WhatsApp to the same number as Instapay
+    id: "whatsapp-v1",
+    run: async (exec) => {
+      await exec(`UPDATE settings SET value = '01274916710' WHERE key = 'business_whatsapp' AND value = ''`);
     },
   },
 ];
