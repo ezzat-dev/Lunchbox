@@ -86,7 +86,7 @@ export default function SettingsForm({ initial, holidays }: { initial: Record<st
           </Field>
         </Section>
 
-        <div className="sticky bottom-3 flex items-center gap-3">
+        <div className="sticky bottom-24 flex sm:bottom-3 items-center gap-3">
           <button className="btn-primary flex-1" disabled={busy}>حفظ الإعدادات</button>
           {msg && <span className="rounded-xl bg-white px-3 py-2 text-sm font-bold shadow">{msg}</span>}
         </div>

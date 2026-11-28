@@ -34,7 +34,12 @@ export default function MenuManager({ categories }: { categories: Category[] }) 
           ➕ قسم جديد
         </button>
       </div>
-      <p className="text-sm text-stone-500">كل قسم ليه عدد اختيارات ثابت، وده اللي بيخلي السعر ثابت. الأصناف المقفولة مش بتظهر لأولياء الأمور.</p>
+      <div className="card grid gap-1.5 p-3 text-xs text-stone-600 sm:grid-cols-2">
+        <span>✏️ <b>تعديل القسم:</b> الاسم، الأيقونة، وعدد الاختيارات</span>
+        <span>↑↓ <b>ترتيب الأقسام</b> زي ما هتظهر لولي الأمر</span>
+        <span>📷 <b>اضغط على صورة الصنف</b> عشان تغيرها أو تعدل الاسم أو تنقله لقسم تاني</span>
+        <span>🟢 <b>المفتاح:</b> متاح / مش متاح (يختفي من عند الأهالي)</span>
+      </div>
 
       {categories.map((c, ci) => (
         <section key={c.id} className={`card overflow-hidden ${c.active ? "" : "opacity-60"}`}>
@@ -61,7 +66,7 @@ export default function MenuManager({ categories }: { categories: Category[] }) 
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 lg:grid-cols-5">
-            {c.items.map((it) => (
+            {c.items.map((it, ii) => (
               <div key={it.id} className={`overflow-hidden rounded-2xl ring-1 ring-black/5 ${it.available ? "bg-white" : "bg-stone-100"}`}>
                 <button className="block aspect-[4/3] w-full bg-stone-50" onClick={() => setItemForm({ ...it })}>
                   {itemImage(it) ? (
@@ -73,9 +78,13 @@ export default function MenuManager({ categories }: { categories: Category[] }) 
                   )}
                 </button>
                 <div className="p-2">
-                  <div className="truncate text-sm font-bold">{it.name}</div>
-                  <div className="mt-1.5 flex items-center justify-between">
+                  <div className="line-clamp-2 min-h-10 text-sm font-bold leading-5">{it.name}</div>
+                  <div className="mt-1.5 flex items-center justify-between gap-1">
                     <Toggle on={it.available} onChange={(v) => api(`/api/admin/items/${it.id}`, json("PATCH", { available: v }))} />
+                    <span className="flex gap-0.5">
+                      <button title="قدّم" disabled={ii === 0} className="grid size-7 place-items-center rounded-lg bg-stone-100 text-xs disabled:opacity-25" onClick={() => api(`/api/admin/items/${it.id}`, json("PATCH", { move: "up" }))}>→</button>
+                      <button title="أخّر" disabled={ii === c.items.length - 1} className="grid size-7 place-items-center rounded-lg bg-stone-100 text-xs disabled:opacity-25" onClick={() => api(`/api/admin/items/${it.id}`, json("PATCH", { move: "down" }))}>←</button>
+                    </span>
                     <button className="text-xs font-bold text-brand-600" onClick={() => setItemForm({ ...it })}>تعديل</button>
                   </div>
                 </div>
@@ -255,6 +264,18 @@ function ItemModal({
           <button type="button" className="text-xs font-bold text-rose-600" onClick={() => { setPreview(""); setFile(null); setRemoveImage(true); }}>
             شيل الصورة
           </button>
+        )}
+        {form.id && (
+          <div>
+            <label className="label">القسم</label>
+            <select className="input" value={f.category_id} onChange={(e) => setF({ ...f, category_id: Number(e.target.value) })}>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.emoji} {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
         )}
         <div>
           <label className="label">اسم الصنف</label>
