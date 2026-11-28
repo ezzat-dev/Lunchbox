@@ -3,6 +3,7 @@ import DateNav from "@/components/admin/DateNav";
 import { defaultAdminDate } from "@/lib/adminDate";
 import { kitchenOrders } from "@/lib/orders";
 import { kitchenSummary } from "@/lib/kitchen";
+import { getMenu } from "@/lib/menu";
 
 export default async function KitchenPage({ searchParams }: { searchParams: Promise<{ date?: string; pending?: string }> }) {
   const sp = await searchParams;
@@ -10,7 +11,8 @@ export default async function KitchenPage({ searchParams }: { searchParams: Prom
   const includePending = sp.pending === "1";
   const orders = await kitchenOrders(date, includePending);
   const pendingCount = includePending ? 0 : (await kitchenOrders(date, true)).length - orders.length;
-  const s = kitchenSummary(orders);
+  const menu = await getMenu({ includeHidden: true });
+  const s = kitchenSummary(orders, new Map(menu.map((c) => [c.id, { name: c.name, emoji: c.emoji }])));
   const max = Math.max(1, ...s.categories.flatMap((c) => c.items.map(([, n]) => n)));
 
   return (

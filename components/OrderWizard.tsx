@@ -39,6 +39,16 @@ const fromBox = (b: Box): DraftBox => ({
   }, {}),
 });
 
+/** Drop picks that are no longer on the menu (removed/hidden items, changed limits). */
+function cleanPicks(menu: Category[], picks: Record<string, number[]>) {
+  const out: Record<string, number[]> = {};
+  for (const c of menu) {
+    const ids = new Set(c.items.map((i) => i.id));
+    out[c.id] = (picks[c.id] || []).filter((id) => ids.has(id)).slice(0, c.max_select);
+  }
+  return out;
+}
+
 function loadSaved(): { phone: string; boxes: DraftBox[] } | null {
   try {
     const v = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -52,7 +62,9 @@ export default function OrderWizard({ settings, menu, dates, edit }: Props) {
   const steps = edit ? STEPS.filter((s) => s.key !== "phone" && s.key !== "pay") : STEPS;
   const [step, setStep] = useState<StepKey>(edit ? "kids" : "phone");
   const [phone, setPhone] = useState(edit?.phone ?? "");
-  const [boxes, setBoxes] = useState<DraftBox[]>(edit ? edit.boxes.map(fromBox) : [emptyBox()]);
+  const [boxes, setBoxes] = useState<DraftBox[]>(() =>
+    edit ? edit.boxes.map(fromBox).map((b) => ({ ...b, picks: cleanPicks(menu, b.picks) })) : [emptyBox()]
+  );
   const [date, setDate] = useState(edit?.date ?? "");
   const [active, setActive] = useState(0);
   const [shot, setShot] = useState<File | null>(null);
@@ -183,14 +195,7 @@ export default function OrderWizard({ settings, menu, dates, edit }: Props) {
 
   function repeatLast() {
     if (!saved) return;
-    // keep only picks that still exist on the menu
-    const valid = new Set(menu.flatMap((c) => c.items.map((i) => i.id)));
-    setBoxes(
-      saved.boxes.map((b) => ({
-        ...b,
-        picks: Object.fromEntries(Object.entries(b.picks).map(([k, v]) => [k, v.filter((id) => valid.has(id))])),
-      }))
-    );
+    setBoxes(saved.boxes.map((b) => ({ ...b, picks: cleanPicks(menu, b.picks || {}) })));
     setPhone(saved.phone);
     go("date");
   }
