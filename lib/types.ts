@@ -60,7 +60,7 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
   pending: "مستني تأكيد الدفع",
   paid: "مدفوع",
   preparing: "بيتحضر",
-  delivered: "اتسلم",
+  delivered: "وصل الريسيبشن",
   cancelled: "اتلغى",
 };
 

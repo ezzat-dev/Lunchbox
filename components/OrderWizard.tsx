@@ -216,6 +216,7 @@ export default function OrderWizard({ settings, menu, dates, edit }: Props) {
         <div className="mx-auto mb-5 grid size-24 place-items-center rounded-full bg-emerald-100 text-5xl">✅</div>
         <h1 className="text-2xl font-black">الأوردر وصلنا!</h1>
         <p className="mt-2 text-stone-600">هنراجع التحويل ونأكد الأوردر.</p>
+        <p className="mt-1 text-stone-600">🏫 البوكس هيبقى في <b>ريسيبشن المدرسة</b> باسم الطفل يوم التسليم.</p>
         <div className="card mt-6 p-5">
           <div className="text-sm text-stone-500">رقم الأوردر</div>
           <div className="text-5xl font-black tracking-wider text-brand-600" dir="ltr">

@@ -9,7 +9,7 @@ const FILTERS: (OrderStatus | "all")[] = ["all", "pending", "paid", "preparing",
 const NEXT: Partial<Record<OrderStatus, { to: OrderStatus; label: string }>> = {
   pending: { to: "paid", label: "✓ أكد الدفع" },
   paid: { to: "preparing", label: "👩‍🍳 بيتحضر" },
-  preparing: { to: "delivered", label: "🏫 اتسلم" },
+  preparing: { to: "delivered", label: "🏫 وصل الريسيبشن" },
 };
 
 export default function AdminOrders({ orders, date }: { orders: Order[]; date: string | null }) {

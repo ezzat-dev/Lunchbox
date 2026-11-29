@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return { title: s.brandName, description: `اطلب لانش بوكس ${s.schoolName} يتسلم في المدرسة` };
+  return { title: s.brandName, description: `اطلب لانش بوكس ${s.schoolName} يستلمه ابنك من ريسيبشن المدرسة` };
 }
 
 export const viewport: Viewport = { themeColor: "#f97316", width: "device-width", initialScale: 1 };

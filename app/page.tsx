@@ -9,7 +9,7 @@ export default async function Home() {
     { icon: "👧", t: "بيانات الطفل", d: "الاسم والفصل" },
     { icon: "🍱", t: "كوّن البوكس", d: menu.map((c) => c.emoji).join(" ") },
     { icon: "💳", t: "ادفع Instapay", d: "وارفع صورة التحويل" },
-    { icon: "🏫", t: "يستلمه في المدرسة", d: "جاهز وقت الفسحة" },
+    { icon: "🏫", t: "يستلمه من الريسيبشن", d: "في المدرسة، باسمه" },
   ];
   return (
     <main className="pb-16">
@@ -26,7 +26,7 @@ export default async function Home() {
               <br />
               يوصل لابنك في المدرسة
             </h1>
-            <p className="mt-3 text-white/85">اختار اللي بيحبه، واحنا نجهزه ونسلمه في الفصل.</p>
+            <p className="mt-3 text-white/85">اختار اللي بيحبه، واحنا نجهزه ونسيبه باسمه في ريسيبشن المدرسة.</p>
             <div className="mt-6 flex items-end gap-2">
               <span className="text-5xl font-black">{settings.price}</span>
               <span className="pb-1.5 text-lg font-bold">جنيه للبوكس</span>
